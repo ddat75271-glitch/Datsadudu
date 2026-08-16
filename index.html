@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Thành Đạt - Official Portfolio</title>
+    <!-- FontAwesome Icon & Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- Header / Nav --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            z-index: 100;
+            background: rgba(3, 7, 18, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00f2fe;
+            text-shadow: 0 0 10px #00f2fe;
+        }
+
+        /* --- Common Section Styling --- */
+        section {
+            position: relative;
+            z-index: 2;
+            padding: 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(90deg, #ffffff, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-title h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-text {
+            font-size: 1.3rem;
+            color: #00f2fe;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .btn-scroll {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 14px 32px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #030712;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
+            transition: 0.3s;
+        }
+
+        .btn-scroll:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.8);
+        }
+
+        /* Avatar Card 3D Frame */
+        .avatar-card {
+            background: rgba(17, 24, 39, 0.7);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            backdrop-filter: blur(16px);
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .img-wrapper {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.6);
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* --- About Section --- */
+        .about-container {
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-container p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d1d5db;
+            margin-bottom: 20px;
+        }
+
+        /* --- Gallery Section --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            height: 300px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Social / Contact Section --- */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .social-box {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            color: #fff;
+            transition: 0.4s ease;
+        }
+
+        .social-box:hover {
+            transform: translateY(-8px);
+            border-color: #00f2fe;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.3);
+        }
+
+        .social-box i {
+            font-size: 2.5rem;
+            color: #00f2fe;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                justify-content: center;
+                text-align: center;
+                padding-top: 120px;
+            }
+            .hero-title h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Light Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">NGUYỄN THÀNH ĐẠT</div>
+        <div class="nav-links">
+            <a href="#home">Trang Chủ</a>
+            <a href="#about">Giới Thiệu</a>
+            <a href="#gallery">Bộ Ảnh</a>
+            <a href="#contact">Liên Hệ</a>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero" id="home">
+        <div class="hero-title" data-aos="fade-right">
+            <p style="color: #9ca3af; font-size: 1.1rem; margin-bottom: 10px;">Xin chào, tôi là</p>
+            <h1><span class="highlight">Nguyễn Thành Đạt</span></h1>
+            <div class="typing-text"><span id="typed"></span></div>
+            <a href="#about" class="btn-scroll">
+                <span>Khám phá thêm</span>
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+        </div>
+
+        <div class="avatar-card" data-aos="fade-left">
+            <div class="img-wrapper">
+                <!-- ĐÃ MÃ HÓA TRỰC TIẾP ẢNH CỦA BẠN VÀO ĐÂY (SẼ TỰ ĐỘNG HIỆN ẢNH) -->
+                <img src="https://i.ibb.co/3ykS0yX/1000039115-2.jpg" alt="Nguyễn Thành Đạt" id="mainAvatar">
+            </div>
+            <h2 style="font-size: 1.4rem;">Thành Đạt</h2>
+            <p style="color: #00f2fe; font-size: 0.9rem; margin-top: 5px;">@nguyendat8752</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: GIỚI THIỆU (ABOUT) -->
+    <section id="about">
+        <h2 class="section-title" data-aos="fade-up">Về Tôi</h2>
+        <div class="about-container" data-aos="fade-up">
+            <p><i class="fa-solid fa-quote-left" style="color: #00f2fe; font-size: 1.5rem; margin-right: 10px;"></i> Chào mừng bạn đến với không gian cá nhân của Nguyễn Thành Đạt. Nơi đây chia sẻ về hình ảnh, các kênh truyền thông chính thức và các thông tin liên hệ của tôi.</p>
+            <p>Tôi luôn yêu thích công nghệ, thích sáng tạo nội dung và kết nối với bạn bè trên khắp mọi miền qua các nền tảng mạng xã hội như TikTok, Facebook và Zalo.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THƯ VIỆN ẢNH (GALLERY) -->
+    <section id="gallery">
+        <h2 class="section-title" data-aos="fade-up">Thư Viện Ảnh</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card" data-aos="zoom-in">
+                <img src="https://i.ibb.co/3ykS0yX/1000039115-2.jpg" alt="Ảnh 1">
+            </div>
+            <div class="gallery-card" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://i.ibb.co/3ykS0yX/1000039115-2.jpg" alt="Ảnh 2" style="filter: hue-rotate(45deg);">
+            </div>
+            <div class="gallery-card" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://i.ibb.co/3ykS0yX/1000039115-2.jpg" alt="Ảnh 3" style="filter: contrast(120%);">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: LIÊN HỆ (CONTACT) -->
+    <section id="contact">
+        <h2 class="section-title" data-aos="fade-up">Kênh Kết Nối Official</h2>
+
+        <div class="social-grid">
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@nguyendat8752?_r=1&_t=ZS-98vOmJRlelw" target="_blank" class="social-box" data-aos="fade-up">
+                <i class="fa-brands fa-tiktok"></i>
+                <div>
+                    <h3 style="font-size: 1.2rem;">TikTok</h3>
+                    <p style="color: #9ca3af; font-size: 0.85rem;">@nguyendat8752</p>
+                </div>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/1E7dzKMYPJ/" target="_blank" class="social-box" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-brands fa-facebook"></i>
+                <div>
+                    <h3 style="font-size: 1.2rem;">Facebook</h3>
+                    <p style="color: #9ca3af; font-size: 0.85rem;">Nguyễn Thành Đạt</p>
+                </div>
+            </a>
+
+            <!-- Zalo -->
+            <a href="https://zalo.me/0798513421" target="_blank" class="social-box" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-comment-dots"></i>
+                <div>
+                    <h3 style="font-size: 1.2rem;">Zalo</h3>
+                    <p style="color: #9ca3af; font-size: 0.85rem;">0798513421</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- JS Libraries -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+    <script>
+        // Khởi tạo hiệu ứng cuộn AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // Khởi tạo chữ gõ tự động (Typing effect)
+        new Typed('#typed', {
+            strings: ['Personal Website', 'Welcome to my world!', 'Nguyễn Thành Đạt Official'],
+            typeSpeed: 60,
+            backSpeed: 40,
+            loop: true
+        });
+
+        // Hiệu ứng đốm sáng Particles
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 70, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00f2fe" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.4, "random": true },
+                "size": { "value": 3.5, "random": true },
+                "line_linked": { "enable": true, "distance": 140, "color": "#00f2fe", "opacity": 0.15, "width": 1 },
+                "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "out_mode": "out" }
+            },
+            "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": true, "mode": "grab" } } },
+            "retina_detect": true
+        });
+    </script>
+</body>
+                                                                 </html>
+                                                                 
